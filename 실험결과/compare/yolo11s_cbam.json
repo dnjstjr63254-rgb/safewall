@@ -1,0 +1,1 @@
+{"model": "yolo11s_cbam", "imgsz": 384, "params": 5842666, "top1": 0.804787552363854, "epoch": 7, "cm": [[2330, 208, 8, 261], [161, 1896, 32, 135], [22, 43, 1203, 150], [328, 175, 108, 1295]], "classes": ["crack", "efflorescence", "rebar_exposure", "spalling"]}

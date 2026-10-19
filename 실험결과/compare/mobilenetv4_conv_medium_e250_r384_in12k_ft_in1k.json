@@ -1,0 +1,1 @@
+{"model": "timm:mobilenetv4_conv_medium.e250_r384_in12k_ft_in1k", "imgsz": 384, "params": 8439636, "top1": 0.7637342908438061, "epoch": 11, "cm": [[2363, 151, 10, 383], [300, 2123, 194, 433], [5, 10, 942, 72], [173, 38, 205, 953]], "classes": ["crack", "efflorescence", "rebar_exposure", "spalling"]}

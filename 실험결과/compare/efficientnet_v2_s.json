@@ -1,0 +1,1 @@
+{"model": "efficientnet_v2_s", "imgsz": 384, "params": 20182612, "top1": 0.7986834230999401, "epoch": 8, "cm": [[2269, 174, 12, 258], [211, 1981, 52, 194], [17, 32, 1189, 155], [344, 135, 98, 1234]], "classes": ["crack", "efflorescence", "rebar_exposure", "spalling"]}

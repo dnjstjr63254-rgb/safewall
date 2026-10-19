@@ -1,0 +1,1 @@
+{"model": "timm:caformer_s18.sail_in22k_ft_in1k_384", "imgsz": 384, "params": 24300852, "top1": 0.802034709754638, "epoch": 8, "cm": [[2429, 238, 18, 335], [134, 1869, 44, 138], [25, 46, 1223, 188], [253, 169, 66, 1180]], "classes": ["crack", "efflorescence", "rebar_exposure", "spalling"]}

@@ -1,0 +1,1 @@
+{"model": "yolo26s", "imgsz": 384, "params": 5448132, "top1": 0.7992818671454219, "epoch": 5, "cm": [[2329, 231, 14, 276], [160, 1909, 51, 156], [20, 35, 1196, 165], [332, 147, 90, 1244]], "classes": ["crack", "efflorescence", "rebar_exposure", "spalling"]}

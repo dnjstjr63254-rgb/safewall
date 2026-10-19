@@ -1,0 +1,1 @@
+{"model": "cvt", "imgsz": 384, "params": 19614020, "top1": 0.7938958707360861, "epoch": 15, "cm": [[2316, 204, 19, 291], [198, 1875, 29, 156], [19, 65, 1194, 146], [308, 178, 109, 1248]], "classes": ["crack", "efflorescence", "rebar_exposure", "spalling"]}

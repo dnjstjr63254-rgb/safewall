@@ -1,0 +1,24 @@
+{
+ "mean": {
+  "paldang_rf": 0.13719593493526117,
+  "paldang_wl": 1.2079878381382942,
+  "jamsu_wl": 3.0965488290224563,
+  "haengju_wl": 2.081236892152629
+ },
+ "std": {
+  "paldang_rf": 1.1557078497032198,
+  "paldang_wl": 0.5793234288863236,
+  "jamsu_wl": 0.600642313224323,
+  "haengju_wl": 0.4647923185765166
+ },
+ "cols": [
+  "paldang_rf",
+  "paldang_wl",
+  "jamsu_wl",
+  "haengju_wl"
+ ],
+ "split_idx": {
+  "train_end": 67502,
+  "val_end": 81967
+ }
+}

@@ -1,0 +1,28 @@
+# ───── 인증키·비밀 : 절대 커밋 금지 ─────
+hydro/key.txt
+*.key
+.env
+.env.*
+
+# ───── 대용량 : 모델 가중치 ─────
+*.pt
+*.pth
+*.onnx
+
+# ───── 대용량 : 원자료 ─────
+hydro/hydro_1H_raw.csv
+hydro/hydro_1H_processed.csv
+
+# ───── 학습 과정 시각화 (재생성 가능) ─────
+실험결과/**/train_batch*.jpg
+실험결과/**/val_batch*.jpg
+실험결과/**/*_check/
+실험결과/risk/test_grades.csv
+
+# ───── 런타임 산출물 ─────
+app/uploads/
+app/*.db
+__pycache__/
+*.pyc
+_*.log
+_train_hydro_*.py

@@ -1,0 +1,1 @@
+{"model": "convnext_tiny", "imgsz": 384, "params": 27823204, "top1": 0.7995212447636146, "epoch": 9, "cm": [[2297, 156, 12, 277], [216, 1985, 38, 188], [35, 60, 1247, 225], [293, 121, 54, 1151]], "classes": ["crack", "efflorescence", "rebar_exposure", "spalling"]}

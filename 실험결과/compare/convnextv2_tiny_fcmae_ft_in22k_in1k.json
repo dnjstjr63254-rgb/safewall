@@ -1,0 +1,1 @@
+{"model": "timm:convnextv2_tiny.fcmae_ft_in22k_in1k", "imgsz": 384, "params": 27869572, "top1": 0.8074207061639737, "epoch": 4, "cm": [[2383, 164, 4, 321], [192, 1972, 46, 168], [17, 39, 1201, 162], [249, 147, 100, 1190]], "classes": ["crack", "efflorescence", "rebar_exposure", "spalling"]}
