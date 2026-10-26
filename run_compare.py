@@ -37,7 +37,7 @@ def build(name, nc):
             def __init__(self, m): super().__init__(); self.m = m
             def forward(self, x): return self.m(pixel_values=x).logits
         m = Wrap(hf)
-    elif name in ("yolo11s", "yolo11s_ms", "yolo11s_cbam", "yolo11s_ms_cbam", "yolo26s"):
+    elif name in ("yolo11s", "yolo11s_ms", "yolo11s_cbam", "yolo11s_ms_cbam", "yolo26s", "yolov8s", "yolo12s"):
         # 우리 모델도 같은 루프로 -- 비교군과 파이프라인을 통일한다
         import ultralytics.nn.tasks as T
         from ultralytics.nn.modules import CBAM
@@ -48,9 +48,12 @@ def build(name, nc):
                "yolo26s": "yolo26s-cls.yaml",
                "yolo11s_ms": CFG_DIR + "yolo11s-cls-ms.yaml",
                "yolo11s_cbam": CFG_DIR + "yolo11s-cls-cbam.yaml",
-               "yolo11s_ms_cbam": CFG_DIR + "yolo11s-cls-ms-cbam.yaml"}[name]
+               "yolo11s_ms_cbam": CFG_DIR + "yolo11s-cls-ms-cbam.yaml",
+               "yolov8s": "yolov8s-cls.yaml",
+               "yolo12s": "yolo12s-cls.yaml"}[name]
         core = ClassificationModel(cfg, nc=nc, verbose=False)
-        w = "yolo26s-cls.pt" if name == "yolo26s" else "yolo11s-cls.pt"
+        w = {"yolo26s": "yolo26s-cls.pt", "yolov8s": "yolov8s-cls.pt",
+             "yolo12s": "yolo12s-cls.pt"}.get(name, "yolo11s-cls.pt")
         from ultralytics import YOLO as _Y; _Y(w)   # 없으면 자동 다운로드
         src = torch.load(w, map_location="cpu", weights_only=False)["model"]
         if "cbam" in name:
@@ -116,11 +119,19 @@ def main():
     ap.add_argument("--lr", type=float, default=1e-4)
     ap.add_argument("--patience", type=int, default=20,
                     help="이만큼 개선이 없으면 조기 종료")
+    ap.add_argument("--data", default=None, help="데이터셋 경로 (기본값은 원본)")
+    ap.add_argument("--suffix", default="", help="결과 파일명 접미사")
     args = ap.parse_args()
+    global DATA
+    if args.data: DATA = args.data
     os.makedirs(OUT, exist_ok=True)
 
-    tot = sum(N.values())
-    W = torch.tensor([tot / (len(ORDER) * N[k]) for k in ORDER]).cuda()
+    import glob as _g
+    cnt = {k: len(_g.glob(os.path.join(DATA, "train", k, "*.jpg"))) for k in ORDER}
+    print("데이터셋 %s" % DATA, flush=True)
+    print("  학습 %s  합계 %d" % (cnt, sum(cnt.values())), flush=True)
+    tot = sum(cnt.values())
+    W = torch.tensor([tot / (len(ORDER) * cnt[k]) for k in ORDER]).cuda()
     dev = "cuda"
 
     for name in args.models.split(","):
@@ -147,19 +158,23 @@ def main():
             sch.step()
             m.eval(); ok = n = 0
             cm = torch.zeros(len(ORDER), len(ORDER), dtype=torch.long)
+            p_all, y_all = [], []            # 표본별 기록 — 부트스트랩 검정용
             with torch.no_grad():
                 for x, y in lva:
                     x = x.to(dev, non_blocking=True)
                     with torch.amp.autocast("cuda"):
                         p = m(x).argmax(1).cpu()
                     ok += (p == y).sum().item(); n += len(y)
+                    p_all += p.tolist(); y_all += y.tolist()
                     for t, q in zip(y.tolist(), p.tolist()): cm[q][t] += 1
             acc = ok / n; hist.append(acc)
             if acc > best:
                 best, bad = acc, 0
                 json.dump({"model": name, "imgsz": sz, "params": npar, "top1": best,
-                           "epoch": ep + 1, "cm": cm.tolist(), "classes": ORDER},
-                          open(os.path.join(OUT, name.replace("timm:", "").replace(".", "_") + ".json"), "w"))
+                           "epoch": ep + 1, "cm": cm.tolist(), "classes": ORDER,
+                           "lr": args.lr, "batch": args.batch, "epochs": args.epochs,
+                           "patience": args.patience, "val_pred": p_all, "val_true": y_all},
+                          open(os.path.join(OUT, name.replace("timm:", "").replace(".", "_") + args.suffix + ".json"), "w"))
             else:
                 bad += 1
             print("  ep %3d  top1 %.4f  (best %.4f)" % (ep + 1, acc, best), flush=True)

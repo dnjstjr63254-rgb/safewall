@@ -80,14 +80,14 @@ async def diagnose(site: str = Form(...), image: UploadFile = File(...)):
     path = os.path.join(UPLOAD, "%s_%s%s" % (datetime.now().strftime("%Y%m%d_%H%M%S"), uuid.uuid4().hex[:6], ext))
     with open(path, "wb") as f:
         shutil.copyfileobj(image.file, f)
-    probs, boxes, (W, H) = vision.diagnose(path)
+    probs, (W, H) = vision.diagnose(path)
     top = max(probs, key=probs.get)
-    db.add_diagnosis(sid, os.path.basename(path), probs, boxes, top)
+    db.add_diagnosis(sid, os.path.basename(path), probs, [], top)
     res = risk.assess(risk.Diagnosis(probs, datetime.now()), _forecast_obj())
     db.add_assessment(sid, res)
     return {"site": site, "image": os.path.basename(path), "size": [W, H],
             "probs": {k: round(v, 4) for k, v in probs.items()}, "top": top, "top_ko": risk.KO[top],
-            "boxes": boxes, "assessment": res}
+            "assessment": res}
 
 
 @app.get("/api/water")

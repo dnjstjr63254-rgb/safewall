@@ -143,14 +143,14 @@ svg{display:block;width:100%;height:auto}
   <div id="risk-view"></div>
   <div class="two">
     <div>
-      <div class="box-hd" style="border:1px solid var(--line);border-bottom:none;border-radius:4px 4px 0 0"><span>판정 기준 · 취약성 × 외력</span><span>3 × 3</span></div>
+      <div class="box-hd" style="border:1px solid var(--line);border-bottom:none;border-radius:4px 4px 0 0"><span>판정 기준 · 취약성 + 외력</span><span>3 × 3</span></div>
       <div class="matrix" id="matrix"></div>
       <p class="status" style="margin-top:10px">경미: 균열·백태 단독. 심각: 박리·철근노출 또는 결함 3종 이상. 진단 7일 초과 시 한 단계 보수적 판정.</p>
     </div>
     <div class="steps"><div class="hd">대응 안내</div><div id="steps"></div></div>
   </div>
   <div class="box" style="margin-top:22px">
-    <div class="box-hd"><span>재촬영 우선순위 · 수위 상승 대비</span><span>취약할수록, 오래됐을수록 앞</span></div>
+    <div class="box-hd"><span>재촬영 우선순위 · 수위 상승 대비</span><span>오래됐을수록 앞 · 같으면 취약한 쪽</span></div>
     <div class="scroll" style="margin:0;border:none"><table><thead><tr><th>#</th><th>시설물</th><th>취약성</th><th class="num">진단 경과</th><th>권고</th></tr></thead><tbody id="reinspect"></tbody></table></div>
   </div>
 </section>
@@ -159,7 +159,7 @@ svg{display:block;width:100%;height:auto}
 <section class="panel" id="p-analyze" hidden>
   <div id="stage-upload">
     <h2 class="h">결함 진단</h2>
-    <p class="sub">사진을 올리면 결함 유형을 판정하고 대략의 위치를 표시합니다. 결과는 해당 시설물의 위험 판정에 즉시 반영됩니다.</p>
+    <p class="sub">사진을 올리면 결함 유형을 판정합니다. 결과는 해당 시설물의 위험 판정에 즉시 반영됩니다.</p>
     <div class="drop" id="drop" tabindex="0" role="button"><p class="t">사진을 끌어다 놓거나 클릭해 선택</p><p class="d" id="drop-d">JPG · PNG</p></div>
     <input type="file" id="file" accept="image/*" hidden>
     <div class="fields">
@@ -173,10 +173,10 @@ svg{display:block;width:100%;height:auto}
       <h2 class="h" style="margin:0">진단 결과</h2><span class="status" id="r-meta"></span><div class="spacer"></div>
       <button class="btn ghost" id="back">새 진단</button>
     </div>
-    <p class="sub">결함 유형을 4종으로 분류하고, 확률이 높은 영역을 상자로 표시합니다. 상자는 대략의 위치이며 정밀 경계가 아닙니다.</p>
+    <p class="sub">영상 전체의 결함 유형을 4종으로 분류하고, 각 유형의 신뢰도를 산출합니다.</p>
     <div class="result">
-      <div class="box"><div class="box-hd"><span>원본 + 위치 표시</span><span id="r-boxes"></span></div>
-        <div class="imgwrap"><img id="r-img" alt="진단 이미지"><svg id="r-svg" viewBox="0 0 100 100" preserveAspectRatio="none"></svg></div></div>
+      <div class="box"><div class="box-hd"><span>원본</span><span id="r-size"></span></div>
+        <div class="imgwrap"><img id="r-img" alt="진단 이미지"></div></div>
       <div>
         <div class="box"><div class="box-hd"><span>결함 유형 판정</span><span>YOLO11s-cls · 4클래스</span></div><div class="probs" id="r-probs"></div></div>
         <div class="cards" style="margin-top:14px" id="r-cards"></div>
@@ -208,7 +208,6 @@ svg{display:block;width:100%;height:auto}
 const $ = s => document.querySelector(s);
 const G = ["관심","주의","경계","심각"], V = ["없음","경미","심각"], HZ = ["평상","관심수위 도달","주의보수위 초과"];
 const KO = {crack:"균열",spalling:"박리",efflorescence:"백태누수",rebar_exposure:"철근노출"};
-const COL = {crack:"#1C5B72",spalling:"#8B2635",efflorescence:"#2A7E9C",rebar_exposure:"#A8502A"};
 const chip = (g, t) => `<span class="chip g${g}">${t}</span>`;
 const fmt = iso => iso ? iso.replace("T"," ").slice(5,16) : "—";
 const ago = iso => { if(!iso) return "기록 없음"; const h=(Date.now()-new Date(iso))/36e5; return h<1?"방금":h<24?Math.round(h)+"시간 전":Math.round(h/24)+"일 전"; };
@@ -239,7 +238,7 @@ async function loadRisk(){
   $("#risk-meta").textContent = `최근 진단 ${d.diagnosis?fmt(d.diagnosis.at)+" ("+ago(d.diagnosis.at)+")":"없음"} · 수위 갱신 ${d.water?fmt(d.water.at):"없음"}`;
   $("#risk-view").innerHTML = `<div class="risk">
     <div class="factor g${a.vulnerability===2?3:a.vulnerability}"><p class="k">구조 취약성</p><p class="lv">${a.vulnerability_label}</p><p class="why">${a.vulnerability_why}</p><p class="src">결함 진단 모델${a.stale?" · 진단 오래됨":""}</p></div>
-    <div class="op">×</div>
+    <div class="op">&rarr;</div>
     <div class="grade g${a.grade}"><p class="k">종합 위험 등급</p><p class="big">${a.grade_label}</p><p class="act">${a.actions[0]?.what.split(" — ")[0]||""}</p></div>
     <div class="op">←</div>
     <div class="factor g${a.hazard}"><p class="k">외력 · 하천 수위</p><p class="lv">${a.hazard_label}</p><p class="why">${a.hazard_why}</p><p class="src">수위 예측 모델 (PatchTST)</p></div></div>`;
@@ -262,7 +261,7 @@ function pick(f){ if(!f) return; FILE = f; $("#drop-d").textContent = f.name + "
 $("#go").addEventListener("click", async () => {
   const site = $("#f-new").value.trim() || $("#f-site").selectedOptions[0].text.split(" · ")[0];
   const fd = new FormData(); fd.append("site", site); fd.append("image", FILE);
-  $("#st").innerHTML = '<span class="spin"></span> 분류 · 위치 추론 중…'; $("#go").disabled = true;
+  $("#st").innerHTML = '<span class="spin"></span> 결함 분류 중…'; $("#go").disabled = true;
   try {
     const r = await (await fetch("/api/diagnose", {method:"POST", body:fd})).json();
     showResult(r); await loadSites();
@@ -273,15 +272,13 @@ function showResult(r){
   $("#stage-upload").hidden = true; $("#stage-result").hidden = false;
   $("#r-meta").textContent = `${r.image} · ${r.size[0]}×${r.size[1]} · ${r.site}`;
   $("#r-img").src = "/api/uploads/" + r.image;
-  $("#r-boxes").textContent = `상자 ${r.boxes.length}개 · conf ≥ 0.05`;
-  $("#r-svg").innerHTML = r.boxes.map(b => { const [x1,y1,x2,y2] = b.xyxy.map(v=>v*100);
-    return `<rect x="${x1}" y="${y1}" width="${x2-x1}" height="${y2-y1}" fill="none" stroke="${COL[b.cls]}" stroke-width="0.4" vector-effect="non-scaling-stroke"/>`; }).join("");
+  $("#r-size").textContent = `${r.size[0]} × ${r.size[1]}`;
   const sorted = Object.entries(r.probs).sort((a,b)=>b[1]-a[1]);
   $("#r-probs").innerHTML = sorted.map(([k,p],i)=>`<div class="prob"><span>${KO[k]}</span><div class="bar"><i class="${i===0?"top":""}" style="width:${(p*100).toFixed(0)}%"></i></div><span class="p">${p.toFixed(2)}</span></div>`).join("");
   const a = r.assessment;
   $("#r-cards").innerHTML = `<div class="card"><p class="k">취약성 등급</p><p class="v" style="font-size:19px;color:var(--g${a.vulnerability===2?3:a.vulnerability})">${a.vulnerability_label}</p><p class="d">${a.vulnerability_why}</p></div>
     <div class="card"><p class="k">종합 위험 등급</p><p class="v" style="font-size:19px;color:var(--g${a.grade})">${a.grade_label}</p><p class="d">${a.hazard_label} 반영</p></div>`;
-  $("#r-note").innerHTML = `<b>위치 상자가 대략적인 이유.</b> 균열은 연속된 선이라 '어디까지가 하나'라는 경계가 없어 정밀 상자를 그릴 수 없습니다. 유형 판정은 정답이 하나라 신뢰할 수 있습니다. 상자는 확인 위치 안내용입니다.`;
+  $("#r-note").innerHTML = `<b>위치가 아니라 유형을 판정합니다.</b> 균열은 연속된 선이라 '어디까지가 하나'라는 경계가 정의되지 않아 위치 상자는 신뢰할 수 없습니다. 본 시스템은 영상 전체의 결함 유형과 신뢰도만으로 취약성 등급을 산출합니다.`;
 }
 $("#back").addEventListener("click", () => { $("#stage-result").hidden = true; $("#stage-upload").hidden = false; FILE = null; $("#go").disabled = true; $("#drop-d").textContent = "JPG · PNG"; $("#st").textContent = ""; });
 

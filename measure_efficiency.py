@@ -24,10 +24,10 @@ def build(name):
     if name.startswith("timm:"):
         import timm
         return timm.create_model(name[5:], pretrained=False, num_classes=4)
-    if name in ("yolo11s", "yolo26s"):
+    if name in ("yolo11s", "yolov8s"):
         from ultralytics.nn.tasks import ClassificationModel
-        core = ClassificationModel(name.replace("s", "s-cls") + ".yaml" if False else
-                                   {"yolo11s": "yolo11s-cls.yaml", "yolo26s": "yolo26s-cls.yaml"}[name], nc=4, verbose=False)
+        core = ClassificationModel({"yolo11s": "yolo11s-cls.yaml",
+                                    "yolov8s": "yolov8s-cls.yaml"}[name], nc=4, verbose=False)
         class W(nn.Module):
             def __init__(s, m): super().__init__(); s.m = m
             def forward(s, x):
@@ -50,11 +50,12 @@ def flops_of(m, x):
         return None
 
 
-MODELS = [("YOLO11s-cls", "yolo11s"), ("YOLO26s-cls", "yolo26s"),
+MODELS = [("YOLO11s-cls", "yolo11s"), ("YOLOv8s-cls", "yolov8s"),
           ("ConvNeXt-Tiny", "convnext_tiny"), ("EfficientNetV2-S", "efficientnet_v2_s"),
           ("CvT-13", "cvt"),
           ("ConvNeXt V2-Tiny", "timm:convnextv2_tiny.fcmae_ft_in22k_in1k"),
-          ("CAFormer-S18", "timm:caformer_s18.sail_in22k_ft_in1k_384")]
+          ("CAFormer-S18", "timm:caformer_s18.sail_in22k_ft_in1k_384"),
+          ("MobileNetV4", "timm:mobilenetv4_conv_medium.e250_r384_in12k_ft_in1k")]
 
 res = {}
 x1 = torch.randn(1, 3, IMGSZ, IMGSZ, device=DEV)

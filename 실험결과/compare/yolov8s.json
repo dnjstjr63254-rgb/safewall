@@ -1,0 +1,1 @@
+{"model": "yolov8s", "imgsz": 384, "params": 5085860, "top1": 0.8004787552363855, "epoch": 5, "cm": [[2278, 176, 5, 261], [197, 1966, 42, 162], [30, 46, 1214, 188], [336, 134, 90, 1230]], "classes": ["crack", "efflorescence", "rebar_exposure", "spalling"], "lr": 0.0001, "batch": 32, "epochs": 40, "patience": 20}

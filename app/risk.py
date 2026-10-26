@@ -1,7 +1,10 @@
 # -*- coding: utf-8 -*-
-"""위험 판정 — 구조 취약성 × 외력(수위) → 종합 등급.
+"""위험 판정 — 구조 취약성 + 외력(수위) → 종합 등급.
 
-재난공학의 위험 = 취약성 × 위해 공식을 3×3 매트릭스로 구현한다.
+재난 위험 = 취약성과 위해의 조합이라는 관점을 3×3 매트릭스로 구현한다.
+두 축을 곱하지 않고 등급의 합을 최고 등급에서 포화시킨다 — 곱셈은
+한 축이 0이면 결과가 0이 되어 결함 없는 시설물의 침수 위험과
+평상 수위에서 진행 중인 열화가 모두 무시되기 때문이다.
 결함 진단은 수동 촬영이라 시점이 오래되면 한 단계 보수적으로 본다.
 """
 from dataclasses import dataclass, field
@@ -123,14 +126,20 @@ def assess(d: Diagnosis, w: WaterForecast, now: datetime = None):
 
 
 def reinspection_priority(sites, now: datetime = None):
-    """수위 상승 시 어느 시설물부터 재촬영할지. 취약할수록, 오래됐을수록 앞."""
+    """수위 상승 시 어느 시설물부터 재촬영할지.
+
+    위험 순위가 아니라 불확실성 순위다. 오늘 찍은 '심각'은 상태가 이미
+    최신이라 다시 찍어도 새로 알 것이 없고, 한 번도 안 찍은 시설물은
+    심각일 수도 있는데 아무도 모른다. 그래서 경과일이 주 기준이고
+    취약성은 경과일이 같을 때 순서를 가른다.
+    """
     now = now or datetime.now()
     rows = []
     for s in sites:                       # s: {"name", "diagnosis": Diagnosis|None}
         d = s.get("diagnosis")
         v, _, stale = vulnerability(d, now)
         age = (now - d.at).days if d else 999
-        score = v * 10 + min(age, 30)     # 취약성 우선, 그 다음 경과일
+        score = min(age, 30) + v * 10     # 경과일이 주 기준, 취약성은 동률 분리
         rows.append({"name": s["name"], "vulnerability_label": VUL_LABEL[v], "age_days": age,
                      "stale": stale, "score": score})
     rows.sort(key=lambda r: -r["score"])

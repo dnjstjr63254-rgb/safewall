@@ -26,3 +26,15 @@ __pycache__/
 *.pyc
 _*.log
 _train_hydro_*.py
+
+# ───── 로컬 의존성 우회 (starlette 충돌 회피) ─────
+.deps/
+
+# ───── 편집 전 사본 ─────
+*.bak
+
+# ───── 그림 중간 산출물 (재생성 가능) ─────
+논문그림/_*
+논문그림/fig4_screen_full.png
+논문그림/fig4_screen_tall.png
+논문그림/fig4_screen_with_affil.png

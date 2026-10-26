@@ -4,7 +4,7 @@
     {
       "name": "safewall",
       "runtimeExecutable": "python",
-      "runtimeArgs": ["-m", "uvicorn", "app.main:app", "--host", "127.0.0.1", "--port", "8000"],
+      "runtimeArgs": ["run_app.py"],
       "port": 8000
     }
   ]

@@ -1,0 +1,37 @@
+{
+ "hours": 14465,
+ "severe_rate": {
+  "없음": {
+   "defect_only": 0.0,
+   "hazard_only": 0.0,
+   "fused": 0.0
+  },
+  "경미": {
+   "defect_only": 0.0,
+   "hazard_only": 0.0,
+   "fused": 0.0
+  },
+  "심각": {
+   "defect_only": 1.0,
+   "hazard_only": 0.0,
+   "fused": 0.1806429312132734
+  }
+ },
+ "separation": {
+  "결함 단독": {
+   "site": 1.0,
+   "time": 0.0
+  },
+  "수위 단독": {
+   "site": 0.0,
+   "time": 1.0
+  },
+  "결합": {
+   "site": 1.0,
+   "time": 1.0
+  }
+ },
+ "overlap_hours": 2613,
+ "overlap_captured": 1.0,
+ "false_severe": 0
+}
