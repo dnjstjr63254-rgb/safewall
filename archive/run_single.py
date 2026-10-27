@@ -1,7 +1,10 @@
 # -*- coding: utf-8 -*-
 """결함별 단독 탐지 모델 순차 학습 — crack_only 와 동일 조건."""
-import sys, time
+import os, sys, time
 from ultralytics import YOLO
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RUNS_DIR = os.path.join(REPO, "실험결과")
 
 RUNS = [("spalling", r"C:\UROP112_spalling\data.yaml"),
         ("efflorescence", r"C:\UROP112_efflorescence\data.yaml"),
@@ -15,7 +18,7 @@ if __name__ == "__main__":
         print("=" * 60, flush=True)
         YOLO("yolo11s.pt").train(
             data=data, epochs=100, imgsz=640, batch=32, device=0, workers=4,
-            project=r"C:\Users\AI-KYJ\Desktop\실험실자료\[사업]2026 UROP\개발\실험결과", name="only_" + name, exist_ok=True,
+            project=RUNS_DIR, name="only_" + name, exist_ok=True,
             patience=20, seed=0, optimizer="auto", deterministic=False,
             scale=0.75, hsv_v=0.5, degrees=5.0, close_mosaic=15,
             fliplr=0.5, flipud=0.0, verbose=False, plots=True)

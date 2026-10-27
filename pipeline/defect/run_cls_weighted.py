@@ -4,7 +4,7 @@
 _pool 을 합쳐 데이터를 37% 늘렸으나 클래스 불균형이 2.1배로 커졌다.
 빈도 역수 가중치를 교차엔트로피에 적용해 보정한다.
 """
-import sys, time
+import os, sys, time
 import torch
 import torch.nn.functional as F
 import ultralytics.nn.tasks as T
@@ -31,8 +31,9 @@ T.v8ClassificationLoss = WeightedClsLoss          # ClassificationModel.init_cri
 
 from ultralytics import YOLO
 
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 RUNS = [("cls2_base",  "yolo11s-cls.pt"),
-        ("cls2_ms",    r"C:\Users\AI-KYJ\Desktop\실험실자료\[사업]2026 UROP\개발\cfg\yolo11s-cls-ms.yaml")]
+        ("cls2_ms",    os.path.join(REPO, "cfg", "yolo11s-cls-ms.yaml"))]
 
 if __name__ == "__main__":
     for name, cfg in RUNS:
@@ -42,7 +43,7 @@ if __name__ == "__main__":
         if cfg.endswith(".yaml"):
             m = m.load("yolo11s-cls.pt")
         m.train(data=r"C:\UROP112_cls2", epochs=80, imgsz=384, batch=64, device=0,
-                workers=6, project=r"C:\Users\AI-KYJ\Desktop\실험실자료\[사업]2026 UROP\개발\실험결과", name=name, exist_ok=True,
+                workers=6, project=os.path.join(REPO, "실험결과"), name=name, exist_ok=True,
                 patience=20, seed=0, optimizer="auto", dropout=0.2,
                 mixup=0.2, cutmix=0.2, erasing=0.4,
                 hsv_v=0.5, degrees=10.0, fliplr=0.5, scale=0.6, verbose=False)

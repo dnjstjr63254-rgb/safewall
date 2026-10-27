@@ -13,8 +13,9 @@ from torch.utils.data import Dataset, DataLoader
 from torchvision import transforms
 from ultralytics.nn.tasks import ClassificationModel
 
-ROOT = r"C:\UROP112_ml"
-OUT = r"C:\Users\AI-KYJ\Desktop\실험실자료\[사업]2026 UROP\개발\실험결과\multilabel"
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = r"C:\UROP112_ml"                               # 로컬 SSD 의 학습셋
+OUT = os.path.join(REPO, "실험결과", "multilabel")
 NAMES = ["crack", "spalling", "efflorescence", "rebar_exposure"]
 
 

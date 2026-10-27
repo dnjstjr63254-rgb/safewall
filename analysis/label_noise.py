@@ -11,7 +11,8 @@ from ultralytics import YOLO
 from cleanlab.filter import find_label_issues
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-W = os.path.join(HERE, "실험결과", "cls2_base", "weights", "best.pt")
+REPO = os.path.dirname(HERE)                        # 저장소 루트
+W = os.path.join(REPO, "실험결과", "cls2_base", "weights", "best.pt")
 VAL = r"C:\UROP112_cls2\val"
 KO = {"crack": "균열", "efflorescence": "백태누수", "rebar_exposure": "철근노출", "spalling": "박리"}
 
@@ -57,7 +58,7 @@ def main():
     json.dump({"n": int(len(y)), "issues": int(len(idx)), "rate": float(rate),
                "implied_ceiling": float(1 - rate), "per_class": out,
                "top_pairs": dict(sorted(pair.items(), key=lambda x: -x[1])[:8])},
-              open(os.path.join(HERE, "실험결과", "cls2_base", "label_noise.json"), "w",
+              open(os.path.join(REPO, "실험결과", "cls2_base", "label_noise.json"), "w",
                    encoding="utf-8"), ensure_ascii=False, indent=1)
 
 

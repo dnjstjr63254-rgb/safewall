@@ -9,8 +9,9 @@ sys.stdout.reconfigure(encoding="utf-8")
 import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-KEY = open(os.path.join(HERE, "hydro", "key.txt"), encoding="utf-8").read().strip()
-OUT = os.path.join(HERE, "hydro")
+REPO = os.path.dirname(os.path.dirname(HERE))       # 저장소 루트
+KEY = open(os.path.join(REPO, "hydro", "key.txt"), encoding="utf-8").read().strip()
+OUT = os.path.join(REPO, "hydro")
 
 STATIONS = [  # (역할, 종류, 코드, 값필드, 컬럼명)
     ("팔당 강수량",   "rainfall",   "10174020", "rf", "paldang_rf"),

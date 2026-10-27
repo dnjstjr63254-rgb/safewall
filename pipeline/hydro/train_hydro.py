@@ -9,7 +9,8 @@ sys.stdout.reconfigure(encoding="utf-8")
 import numpy as np, pandas as pd, torch, torch.nn as nn
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-H = os.path.join(HERE, "hydro"); OUT = os.path.join(HERE, "실험결과", "hydro")
+REPO = os.path.dirname(os.path.dirname(HERE))       # 저장소 루트
+H = os.path.join(REPO, "hydro"); OUT = os.path.join(REPO, "실험결과", "hydro")
 os.makedirs(OUT, exist_ok=True)
 COLS = ["paldang_rf", "paldang_wl", "jamsu_wl", "haengju_wl"]
 TGT = 3                                     # haengju_wl 인덱스

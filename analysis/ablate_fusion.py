@@ -9,9 +9,10 @@ sys.stdout.reconfigure(encoding="utf-8")
 import numpy as np, pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-G = pd.read_csv(os.path.join(HERE, "실험결과", "risk", "test_grades.csv"),
+REPO = os.path.dirname(HERE)                        # 저장소 루트
+G = pd.read_csv(os.path.join(REPO, "실험결과", "risk", "test_grades.csv"),
                 index_col="time", parse_dates=True)
-OUT = os.path.join(HERE, "실험결과", "risk")
+OUT = os.path.join(REPO, "실험결과", "risk")
 LAB = {0: "관심", 1: "주의", 2: "경계", 3: "심각"}
 VUL = {0: "없음", 1: "경미", 2: "심각"}
 

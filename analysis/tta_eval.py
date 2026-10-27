@@ -11,7 +11,8 @@ from PIL import Image
 from ultralytics import YOLO
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-W = os.path.join(HERE, "실험결과", "cls2_base", "weights", "best.pt")
+REPO = os.path.dirname(HERE)                        # 저장소 루트
+W = os.path.join(REPO, "실험결과", "cls2_base", "weights", "best.pt")
 VAL = r"C:\UROP112_cls2\val"
 SZ = 384
 
@@ -69,7 +70,7 @@ def main():
         print("%-38s Top-1 %.4f (%+.2f%%p)  macroF1 %.4f" % (
             " + ".join(c), acc, (acc - base) * 100, mf1))
 
-    json.dump(res, open(os.path.join(HERE, "실험결과", "cls2_base", "tta.json"),
+    json.dump(res, open(os.path.join(REPO, "실험결과", "cls2_base", "tta.json"),
                         "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("\n저장: 실험결과/cls2_base/tta.json")
 

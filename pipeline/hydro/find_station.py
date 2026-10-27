@@ -2,7 +2,8 @@
 """관측소 코드 조회 — 팔당대교/잠수교/행주대교를 이름으로 찾는다."""
 import json, os, sys, urllib.request
 
-KEY_FILE = r"C:\Users\AI-KYJ\Desktop\실험실자료\[사업]2026 UROP\개발\hydro\key.txt"
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+KEY_FILE = os.path.join(REPO, "hydro", "key.txt")
 TARGETS = ["팔당", "잠수", "행주"]
 
 

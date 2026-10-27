@@ -8,7 +8,8 @@ sys.stdout.reconfigure(encoding="utf-8")
 import numpy as np, pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-H = os.path.join(HERE, "hydro")
+REPO = os.path.dirname(os.path.dirname(HERE))       # 저장소 루트
+H = os.path.join(REPO, "hydro")
 df = pd.read_csv(os.path.join(H, "hydro_1H_raw.csv"), index_col="time", parse_dates=True)
 COLS = ["paldang_rf", "paldang_wl", "jamsu_wl", "haengju_wl"]
 df = df[COLS]

@@ -41,3 +41,8 @@ _train_hydro_*.py
 
 # ───── Office 잠금 파일 ─────
 ~$*
+
+# ───── 에디터·도구 설정 (개인 환경) ─────
+.claude/
+.vscode/
+.idea/

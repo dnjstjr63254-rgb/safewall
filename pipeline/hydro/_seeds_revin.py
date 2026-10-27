@@ -3,6 +3,7 @@
 import subprocess, sys, os
 sys.stdout.reconfigure(encoding="utf-8")
 HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(os.path.dirname(HERE))       # 저장소 루트
 src = open(os.path.join(HERE, "train_hydro.py"), encoding="utf-8").read()
 patched = src.replace('    args = ap.parse_args()\n\n    Z, RAW',
                       '    ap.add_argument("--seed", type=int, default=0)\n    args = ap.parse_args()\n'

@@ -10,8 +10,9 @@ import numpy as np
 from scipy import stats
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(HERE)                        # 저장소 루트
 def load(n):
-    d = json.load(open(os.path.join(HERE, "실험결과", "compare", n + ".json"), encoding="utf-8"))
+    d = json.load(open(os.path.join(REPO, "실험결과", "compare", n + ".json"), encoding="utf-8"))
     return np.array(d["val_pred"]), np.array(d["val_true"]), d["classes"]
 
 pa, ya, cls = load("yolo11s")
@@ -56,6 +57,6 @@ json.dump({"n": n, "top1": {"base": float(oka.mean()), "cbam": float(okb.mean())
            "mcnemar": {"b": b, "c": c, "p": float(p_mc)},
            "macro_f1": {"base": fa, "cbam": fb, "ci95": [float(lo), float(hi)], "p": p_boot},
            "rerun_variation_top1": 0.8048 - 0.8001},
-          open(os.path.join(HERE, "실험결과", "compare", "significance.json"), "w",
+          open(os.path.join(REPO, "실험결과", "compare", "significance.json"), "w",
                encoding="utf-8"), ensure_ascii=False, indent=1)
 print("\n저장: 실험결과/compare/significance.json")

@@ -10,6 +10,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 import torch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(HERE)                        # 저장소 루트
 sys.path.insert(0, HERE)
 import importlib.util
 spec = importlib.util.spec_from_file_location("me", os.path.join(HERE, "measure_efficiency.py"))
@@ -46,7 +47,7 @@ for lab, key in MODELS:
     print("%-18s %10.1f %9.1f배" % (lab, ms, ms / gpu[lab]))
     del m
 
-json.dump(res, open(os.path.join(HERE, "실험결과", "compare", "cpu_latency.json"),
+json.dump(res, open(os.path.join(REPO, "실험결과", "compare", "cpu_latency.json"),
                     "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 base = res["YOLO11s-cls"]["cpu_ms"]
 print("\nYOLO11s-cls 대비 CPU 소요")

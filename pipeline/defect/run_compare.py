@@ -11,8 +11,9 @@ from torch.utils.data import DataLoader
 from torchvision import datasets, transforms
 import torchvision.models as tvm
 
-DATA = r"C:\UROP112_cls2"
-OUT = r"C:\Users\AI-KYJ\Desktop\실험실자료\[사업]2026 UROP\개발\실험결과\compare"
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+DATA = r"C:\UROP112_cls2"                            # 로컬 SSD 의 학습셋
+OUT = os.path.join(REPO, "실험결과", "compare")
 # 폴더 알파벳순
 N = {"crack": 14205, "efflorescence": 11609, "rebar_exposure": 6756, "spalling": 9208}
 ORDER = ["crack", "efflorescence", "rebar_exposure", "spalling"]
@@ -43,7 +44,7 @@ def build(name, nc):
         from ultralytics.nn.modules import CBAM
         T.CBAM = CBAM
         from ultralytics.nn.tasks import ClassificationModel
-        CFG_DIR = "C:/Users/AI-KYJ/Desktop/실험실자료/[사업]2026 UROP/개발/cfg/"
+        CFG_DIR = os.path.join(REPO, "cfg") + os.sep
         cfg = {"yolo11s": "yolo11s-cls.yaml",
                "yolo26s": "yolo26s-cls.yaml",
                "yolo11s_ms": CFG_DIR + "yolo11s-cls-ms.yaml",

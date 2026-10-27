@@ -10,7 +10,8 @@ sys.stdout.reconfigure(encoding="utf-8")
 import numpy as np, pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-G = pd.read_csv(os.path.join(HERE, "실험결과", "risk", "test_grades.csv"),
+REPO = os.path.dirname(HERE)                        # 저장소 루트
+G = pd.read_csv(os.path.join(REPO, "실험결과", "risk", "test_grades.csv"),
                 index_col="time", parse_dates=True)
 ATTN = 4.5
 rise_pred = (G["peak"] - G["current"]).values        # 예측 상승폭
@@ -44,6 +45,6 @@ for th in (0.3, 0.5, 0.8, 1.0):
     sel = (rise_pred >= th) | (peak >= ATTN)
     print("  %.1f m → %.1f%%  (연간 약 %.0f일)" % (th, sel.mean() * 100, sel.mean() * 365))
 
-json.dump(rows, open(os.path.join(HERE, "실험결과", "risk", "threshold_calib.json"),
+json.dump(rows, open(os.path.join(REPO, "실험결과", "risk", "threshold_calib.json"),
                      "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("\n저장: 실험결과/risk/threshold_calib.json")

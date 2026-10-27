@@ -12,9 +12,10 @@ from PIL import Image
 from ultralytics import YOLO
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-W_PATH = os.path.join(HERE, "실험결과", "cls2_base", "weights", "best.pt")
+REPO = os.path.dirname(HERE)                        # 저장소 루트
+W_PATH = os.path.join(REPO, "실험결과", "cls2_base", "weights", "best.pt")
 VAL = r"C:\UROP112_cls2\val"
-OUT = os.path.join(HERE, "논문그림")
+OUT = os.path.join(REPO, "논문그림")
 SZ = 384
 
 PICK = [("crack", "101_3b34136a-fe87-42d3-b10c-7ad280883b23.jpg", "(a) 균열"),

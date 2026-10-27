@@ -1,0 +1,21 @@
+# ───── 앱 실행 (app/) ─────
+fastapi
+uvicorn
+starlette==0.48.0          # 상위 버전은 fastapi 0.117 과 충돌한다
+python-multipart           # 사진 업로드 (UploadFile / Form)
+torch
+torchvision
+ultralytics                # YOLO11s-cls
+numpy
+pandas
+
+# ───── 학습·분석 재현 (pipeline/, analysis/) ─────
+timm                       # ConvNeXt V2 · CAFormer · CvT · MobileNetV4 비교군
+scipy                      # 대응표본 t-검정
+opencv-python
+pillow
+matplotlib
+pyyaml
+
+# ───── archive/ 의 접은 실험까지 돌릴 때만 ─────
+# transformers             # SegFormer

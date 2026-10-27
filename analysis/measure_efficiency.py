@@ -6,7 +6,8 @@ import torch, torch.nn as nn
 import torchvision.models as tvm
 
 IMGSZ, DEV = 384, "cuda"
-OUT = r"C:\Users\AI-KYJ\Desktop\실험실자료\[사업]2026 UROP\개발\실험결과\compare\efficiency.json"
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(REPO, "실험결과", "compare", "efficiency.json")
 
 
 def build(name):

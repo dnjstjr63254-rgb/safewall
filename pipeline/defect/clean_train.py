@@ -13,7 +13,8 @@ from ultralytics import YOLO
 from cleanlab.filter import find_label_issues
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-W = os.path.join(HERE, "실험결과", "cls2_base", "weights", "best.pt")
+REPO = os.path.dirname(os.path.dirname(HERE))       # 저장소 루트
+W = os.path.join(REPO, "실험결과", "cls2_base", "weights", "best.pt")
 SRC = r"C:\UROP112_cls2"
 DST = r"C:\UROP112_clean"
 SZ, BS = 384, 64
@@ -65,7 +66,7 @@ def main():
     shutil.copytree(os.path.join(SRC, "val"), os.path.join(DST, "val"), copy_function=os.link)
     print("\n생성:", DST, "(하드링크 — 디스크 추가 사용 없음)")
     json.dump({"removed": int(idx.sum()), "kept": int(keep.sum()), "rate": float(idx.mean())},
-              open(os.path.join(HERE, "실험결과", "cls2_base", "train_clean.json"), "w",
+              open(os.path.join(REPO, "실험결과", "cls2_base", "train_clean.json"), "w",
                    encoding="utf-8"), ensure_ascii=False, indent=1)
 
 

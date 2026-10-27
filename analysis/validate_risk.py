@@ -9,11 +9,12 @@ sys.stdout.reconfigure(encoding="utf-8")
 import numpy as np, pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, "app"))
+REPO = os.path.dirname(HERE)                        # 저장소 루트
+sys.path.insert(0, os.path.join(REPO, "app"))
 import risk
 from models import Hydro
 
-OUT = os.path.join(HERE, "실험결과", "risk")
+OUT = os.path.join(REPO, "실험결과", "risk")
 os.makedirs(OUT, exist_ok=True)
 COLS = ["paldang_rf", "paldang_wl", "jamsu_wl", "haengju_wl"]
 LOOK = 96
@@ -49,7 +50,7 @@ def grade_rows(fc, actual):
 
 
 def main():
-    df = pd.read_csv(os.path.join(HERE, "hydro", "hydro_1H_processed.csv"),
+    df = pd.read_csv(os.path.join(REPO, "hydro", "hydro_1H_processed.csv"),
                      index_col="time", parse_dates=True)
     te = df[df.split == "test"]
     actual = df["haengju_wl"]
