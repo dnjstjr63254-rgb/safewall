@@ -42,7 +42,7 @@ AI Hub 112 데이터 · 비전 모듈 실험 전체. 각 폴더의 `results.csv`
 |---|---|---|---:|---:|
 | `convnextv2_tiny_*.json` | ConvNeXt V2-Tiny | 2023 | 27.9M | 0.8074 |
 | `caformer_s18_*.json` | CAFormer-S18 | 2023 | 24.3M | 0.8020 |
-| `yolo11s.json` | **YOLO11s-cls** | 2024 | **5.5M** | 0.8020 |
+| `yolo11s.json` | **YOLO11s-cls** | 2024 | **5.5M** | 0.8025 |
 | `convnext_tiny.json` | ConvNeXt-Tiny | 2022 | 27.8M | 0.7995 |
 | `yolo26s.json` | YOLO26s-cls | 2025 | 5.4M | 0.7993 |
 | `efficientnet_v2_s.json` | EfficientNetV2-S | 2021 | 20.2M | 0.7987 |
@@ -52,9 +52,9 @@ AI Hub 112 데이터 · 비전 모듈 실험 전체. 각 폴더의 `results.csv`
 
 `efficiency.json` — FLOPs · 추론시간 · 처리량 (RTX 4080, FP32, 384, 배치 32)
 
-**결론**: 7종이 1.35%p 폭에 수렴. YOLO11s는 ConvNeXt V2와 동등 정확도에 FLOPs 1/6, 처리량 8.7배.
+**결론**: 상위 다섯이 0.87%p 폭에 수렴(측정 불확실성과 같은 규모). YOLO11s는 ConvNeXt V2보다 Top-1 0.49%p 낮은 대신 FLOPs 1/6, 처리량 8.5배.
 
 ## 주의
 
-- `cls2_base` 0.8146은 Ultralytics 파이프라인 값. 공정 비교표에는 같은 루프의 `compare/yolo11s.json`(0.8020)을 씀.
+- `cls2_base` 0.8146은 Ultralytics 파이프라인 값. 공정 비교표에는 같은 루프의 `compare/yolo11s.json`(0.8025)을 씀.
 - 각 폴더의 `args.yaml`은 학습 당시 경로(`C:\UROP\runs112`)를 기록. resume 시에만 문제.
