@@ -35,6 +35,10 @@ _train_hydro_*.py
 
 # ───── 그림 중간 산출물 (재생성 가능) ─────
 논문그림/_*
+/논문그림/*.pptx
+/논문그림/fig1_architecture.svg
+/논문그림/fig3_*_heat.png
+/논문그림/fig3_*_photo.png
 논문그림/fig4_screen_full.png
 논문그림/fig4_screen_tall.png
 논문그림/fig4_screen_with_affil.png
