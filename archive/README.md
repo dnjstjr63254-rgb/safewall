@@ -1,7 +1,6 @@
 # 기록
 
-여기 있는 코드는 **시스템에 들어가지 않았다.** 지우지 않고 남겨 둔 이유는,
-왜 지금 구조가 됐는지가 여기에 있기 때문이다.
+최종 모델을 선택하기 전에 검토한 실험과 결과를 기록한다.
 
 ## 탐지·분할 
 
@@ -23,21 +22,9 @@ mAP 가 실용 수준에 한참 못 미쳤고, 원인을 다섯 축으로 통제
 그래서 "어디"를 포기하고 "무엇"만 판정하는 분류로 바꿨다. 위험 판정에는
 결함 유형만 있으면 충분하다.
 
-```
-make_detect.py  make_semantic.py  make_subset.py  make_tiles.py   데이터 변환
-train_detect.py  train_detect112.py  train_seg.py  train_dice.py  탐지·분할 학습
-train_segformer.py  compare_yolo_segformer.py  ensemble_eval.py   SegFormer 비교/앙상블
-sliced_eval.py  test_nms.py  evaluate.py                          평가 방식 실험
-eval_detect_rate.py  eval_unseen_wall.py                          발견율 측정
-lowlight.py  eval_lowlight.py  compare_lowlight.py                저조도 강건성
-visualize_labels.py  viz_predict.py                               육안 검수
-run_single.py                                                     결함별 단독 탐지
-prepare_dataset.py                                                초기 파이프라인 (미사용)
-```
-
 ## 다중 라벨 분류 — 왜 버렸나
 
-`train_multilabel.py`. 한 사진에 결함이 둘 이상인데 라벨이 하나뿐이라 모델이
+한 사진에 결함이 둘 이상인데 라벨이 하나뿐이라 모델이
 옳게 봐도 오답 처리되는 문제를, sigmoid + BCE 로 각 결함을 독립 판정해
 풀어 보려 했다. 단일 라벨 기준 0.7756 으로 오히려 낮았다 (채택 모델 0.8020).
 
