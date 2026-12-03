@@ -47,6 +47,5 @@ _train_hydro_*.py
 ~$*
 
 # ───── 에디터·도구 설정 (개인 환경) ─────
-.claude/
 .vscode/
 .idea/
